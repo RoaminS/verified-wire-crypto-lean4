@@ -1,5 +1,7 @@
 # Wire primitives in Lean, C11 and Rust
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25813939.svg)](https://doi.org/10.5281/zenodo.25813939)
+
 How much of a byte parser can a round-trip test miss? A permissive decoder
 can accept both `00` and `80 00` for zero and still pass every encoder test.
 Here the inverse proof reconstructs the exact prefix of each successful
