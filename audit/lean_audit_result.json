@@ -1,0 +1,37 @@
+{
+  "ok": true,
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "lake_build_rc": 0,
+  "audit_check_rc": 0,
+  "comparator_rc": 0,
+  "comparator_sandbox": "unsandboxed_fallback_no_bwrap",
+  "bad_axioms": {},
+  "forbidden_hits": [],
+  "axioms_by_theorem": {
+    "VerifiedWireCrypto.chacha20_rfc8439_qr_exact": [
+      "propext",
+      "Quot.sound"
+    ],
+    "VerifiedWireCrypto.poly1305_limb_carry_mod_p": [
+      "propext",
+      "Quot.sound"
+    ],
+    "VerifiedWireCrypto.ct_eq_and_cswap_noninterference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "VerifiedWireCrypto.varint_canonical_roundtrip_and_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "VerifiedWireCrypto.bug_injection_all_four_disproved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "cold_build_elapsed_seconds": 139.25
+}

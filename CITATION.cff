@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it as below."
+type: software
+title: "Formally Verified Cryptographic and Canonical Wire Primitives in Lean 4, C11, and Rust"
+authors:
+  - family-names: "Kocupyr"
+    given-names: "Romain"
+    orcid: "https://orcid.org/0009-0004-3798-8232"
+version: "v1.0.0"
+date-released: "2026-12-30"
+license: "Apache-2.0"
+repository-code: "https://github.com/RoaminS/verified-wire-crypto-lean4"
+keywords:
+  - "Lean 4"
+  - "Mathlib"
+  - "ChaCha20"
+  - "Poly1305"
+  - "RFC 8439"
+  - "constant-time"
+  - "non-interference"
+  - "LEB128"
+  - "formal verification"

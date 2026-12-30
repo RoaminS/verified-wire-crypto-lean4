@@ -1,0 +1,45 @@
+{
+  "title": "Formally Verified Cryptographic and Canonical Wire Primitives in Lean 4, C11, and Rust",
+  "upload_type": "software",
+  "description": "Self-contained Lean 4 (v4.36.0, Mathlib fc4f59e5, 8 P1 module files; zero sorry outside Challenge.lean, zero native_decide, zero custom axioms, zero proof warnings) paired with freestanding C11 and no_std Rust reference implementations. Certifies five sealed declarations in Challenge.lean / Solution.lean / comparator.json: RFC 8439 Section 2.1.1 ChaCha20 quarter-round exactness (chacha20_rfc8439_qr_exact), 5x26-bit Poly1305 limb carry preservation modulo 2^130 - 5 (poly1305_limb_carry_mod_p), functional correctness and length-only leakage non-interference for constant-time byte equality plus branchless conditional swap (ct_eq_and_cswap_noninterference), canonical unsigned LEB128 varint round-trip and prefix uniqueness (varint_canonical_roundtrip_and_unique), and four formal BugInjection counterexamples (early-exit timing leak, overlong varint malleability, missing Poly1305 *5 carry fold, ChaCha rotation typo). Cross-checked differentially across C11 (clang ASan/UBSan) and Rust on 1,024 seeded records, 65,536 exhaustive 2-byte inputs, and 4 C mutants.",
+  "creators": [
+    {
+      "name": "Kocupyr, Romain",
+      "orcid": "0009-0004-3798-8232"
+    }
+  ],
+  "license": "Apache-2.0",
+  "access_right": "open",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "ChaCha20",
+    "Poly1305",
+    "RFC 8439",
+    "constant-time",
+    "non-interference",
+    "LEB128",
+    "formal verification"
+  ],
+  "version": "v1.0.0",
+  "related_identifiers": [
+    {
+      "scheme": "doi",
+      "identifier": "10.17487/RFC8439",
+      "relation": "cites",
+      "resource_type": "publication-technicalnote"
+    },
+    {
+      "scheme": "doi",
+      "identifier": "10.1145/3133956.3134043",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "scheme": "doi",
+      "identifier": "10.1109/SP.2019.00005",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Formally Verified Cryptographic and Canonical Wire Primitives in Lean 4, C11, and Rust"
+  description: >-
+    Self-contained Lean 4 (v4.36.0, Mathlib fc4f59e5, 8 P1 module files; zero sorry outside
+    Challenge.lean, zero native_decide, zero custom axioms, zero proof warnings) paired with
+    freestanding C11 and no_std Rust reference implementations. Certifies five sealed
+    declarations in Challenge.lean / Solution.lean / comparator.json: RFC 8439 Section 2.1.1
+    ChaCha20 quarter-round exactness (chacha20_rfc8439_qr_exact), 5x26-bit Poly1305 limb carry
+    preservation modulo 2^130 - 5 (poly1305_limb_carry_mod_p), functional correctness and
+    length-only leakage non-interference for constant-time byte equality plus branchless
+    conditional swap (ct_eq_and_cswap_noninterference), canonical unsigned LEB128 varint
+    round-trip and prefix uniqueness (varint_canonical_roundtrip_and_unique), and four formal
+    BugInjection counterexamples (early-exit timing leak, overlong varint malleability, missing
+    Poly1305 *5 carry fold, ChaCha rotation typo). Cross-checked differentially across C11
+    (clang ASan/UBSan) and Rust on 1,024 seeded records, 65,536 exhaustive 2-byte inputs, and 4
+    C mutants.
+  authors:
+    - "Romain Kocupyr"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Romain Kocupyr"
+
+classification:
+  arxiv: ["cs.CR", "cs.LO", "cs.PL"]
+  msc2020: ["68Q60", "94A60"]
+
+sources:
+  - title: "ChaCha20 and Poly1305 for IETF Protocols (RFC 8439)"
+    authors: ["Yoav Nir", "Adam Langley"]
+    type: "other"
+    relationship: "background"
+    identifier: "https://doi.org/10.17487/RFC8439"
+    note: >-
+      Defines the ChaCha20 quarter-round, block function, and Poly1305 2^130 - 5 arithmetic.
+  - title: "HACL*: A Verified Modern Cryptographic Library"
+    authors: ["Jean-Karim Zinzindohoué", "Karthikeyan Bhargavan", "Jonathan Protzenko", "Benjamin Beurdouche"]
+    type: "article"
+    relationship: "background"
+    identifier: "https://doi.org/10.1145/3133956.3134043"
+    note: >-
+      Reference verified cryptographic library in F*/Low* compiling to C.
+  - title: "Simple High-Level Code For Cryptographic Arithmetic — With Proofs, Without Compromises (Fiat-Crypto)"
+    authors: ["Andres Erbsen", "Jade Philipoom", "Jason Gross", "Robert Sloan", "Adam Chlipala"]
+    type: "article"
+    relationship: "background"
+    identifier: "https://doi.org/10.1109/SP.2019.00005"
+    note: >-
+      Reference correct-by-construction finite-field limb arithmetic verification.
+
+related_formalizations:
+  - id: "https://github.com/hacl-star/hacl-star"
+    relationship: "independent"
+    note: >-
+      HACL* verified ChaCha20-Poly1305 and cryptographic primitives in F*/Low*.
+  - id: "https://github.com/mit-plv/fiat-crypto"
+    relationship: "independent"
+    note: >-
+      Fiat-Crypto verified finite-field limb arithmetic in Coq/Rocq.
+  - id: "https://github.com/google-deepmind/code-verification"
+    relationship: "independent"
+    note: >-
+      Whole-binary Lean 4 cryptographic verification (libsignal) and BugInjection suite.
+  - id: "https://github.com/google/anneal"
+    relationship: "independent"
+    note: >-
+      Rust formal verification in Lean 4.
+  - id: "https://arxiv.org/abs/2505.23135"
+    relationship: "independent"
+    note: >-
+      Verina benchmark for verified code generation in Lean 4.
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Multi-agent Lean 4 verification and differential-testing workflow"
+      models:
+        - "OpenAI GPT-6.3 Astra (high)"
+        - "Google Gemini 4 Neon (xhigh)"
+  tool_setup: >-
+    Self-contained Lean 4 v4.36.0 / Mathlib fc4f59e5 proof development, cold build and
+    comparator verification (audit/lean_audit_result.json: 139.25 s, 0/0/0; remote Colab
+    comparator fell back to unsandboxed execution pending bubblewrap sandboxed verification on
+    Palomar Registry CI), two independent read-only automated review passes directed by Romain
+    Kocupyr (no external human peer review), and standalone C11/Rust differential checks in
+    deliverable/differential_check.py.
+
+review:
+  status: "self-assessed"
+
+scope:
+  summary: >-
+    Certifies all five sealed declarations in VerifiedWireCrypto (Challenge.lean / Solution.lean
+    / comparator.json) in Lean 4 v4.36.0 (Mathlib fc4f59e5) using exclusively Lean's three
+    standard axioms [propext, Classical.choice, Quot.sound]. Challenge.lean intentionally
+    contains five sorry placeholders as the comparator audit surface; all seven non-Challenge
+    Lean modules compile with zero sorry, zero native_decide, zero custom axioms, and zero proof
+    warnings. VerifiedWireCrypto/NonVacuity.lean provides full-width 64-bit limb and 2^64
+    decoder boundary witnesses, and TRUST.md explicitly states that compiled C11/Rust
+    correspondence is established by differential testing rather than a compiler proof.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []

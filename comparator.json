@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "VerifiedWireCrypto.chacha20_rfc8439_qr_exact",
+    "VerifiedWireCrypto.poly1305_limb_carry_mod_p",
+    "VerifiedWireCrypto.ct_eq_and_cswap_noninterference",
+    "VerifiedWireCrypto.varint_canonical_roundtrip_and_unique",
+    "VerifiedWireCrypto.bug_injection_all_four_disproved"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
